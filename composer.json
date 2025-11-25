@@ -1,0 +1,30 @@
+{
+  "name": "example/slim-jwt-micro-backend",
+  "description": "Micro-backend Slim MVC with JWT auth, Medoo SQLite, and encrypted file upload",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "slim/slim": "^4.14",
+    "slim/psr7": "^1.6",
+    "vlucas/phpdotenv": "^5.6",
+    "firebase/php-jwt": "^6.10",
+    "catfan/medoo": "^2.1",
+    "php-di/php-di": "^7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "start": "php -S 127.0.0.1:8080 -t public",
+    "post-install-cmd": [
+      "@php -r \"is_dir('storage') || mkdir('storage');\"",
+      "@php -r \"is_dir('uploads') || mkdir('uploads');\""
+    ],
+    "post-update-cmd": [
+      "@php -r \"is_dir('storage') || mkdir('storage');\"",
+      "@php -r \"is_dir('uploads') || mkdir('uploads');\""
+    ]
+  }
+}

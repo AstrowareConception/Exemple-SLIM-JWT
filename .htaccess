@@ -1,0 +1,31 @@
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ensure the Authorization header is passed to PHP (needed for JWT Bearer tokens)
+    # Some Apache setups (CGI/FastCGI) drop the header unless we forward it explicitly.
+    # We use both methods below for broader compatibility; Apache will ignore unknown directives.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%0]
+
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+    # If you are running under CGI, this helps too (ignored otherwise)
+    <IfModule mod_cgi.c>
+        CGIPassAuth On
+    </IfModule>
+
+    # If the requested resource exists in /public (file or directory), serve it
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+    RewriteRule ^ public%{REQUEST_URI} [L]
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%0]
+
+    # Otherwise, route all requests to the front controller
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^ public/index.php [L]
+</IfModule>

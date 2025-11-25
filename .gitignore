@@ -1,0 +1,46 @@
+# -----------------------------
+# Exclusions projet Slim 4 + JWT
+# -----------------------------
+
+# 1) Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# 2) Dépendances gérées par Composer
+vendor/
+composer.phar
+
+# 3) Fichiers générés, caches et logs
+tmp/
+cache/
+logs/
+*.log
+.phpunit.result.cache
+
+# 4) Stockage applicatif (BD SQLite, clés, fichiers temporaires)
+storage/*
+!storage/.gitkeep
+storage/**/*.log
+storage/**/*.tmp
+storage/**/*.cache
+storage/**/*.sqlite
+storage/**/*.db
+
+# 5) Fichiers uploadés (ne pas versionner les données utilisateurs)
+uploads/*
+!uploads/.gitkeep
+
+# 6) Outillage/IDE
+.idea/
+.vscode/
+*.iml
+
+# 7) OS
+.DS_Store
+Thumbs.db
+
+# 8) Node/Front éventuel
+node_modules/
+npm-debug.log*
+yarn-error.log*
